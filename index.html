@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Turismo en Cuenca - Entre el Discurso Oficial de Desarrollo y la Realidad de los Actores Locales</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c2c2c;
+            --secondary: #4a4a4a;
+            --accent: #6b6b6b;
+            --light: #f5f5f5;
+            --white: #ffffff;
+            --text: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: var(--text);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.3; }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero Image */
+        .hero-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Introduction */
+        .intro {
+            background: var(--white);
+            padding: 3rem;
+            margin: 3rem 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .intro p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        /* Sections */
+        section {
+            background: var(--white);
+            padding: 3rem;
+            margin: 2rem 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 1rem;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            text-align: justify;
+            line-height: 1.9;
+        }
+
+        /* Image Styles */
+        section img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin: 1.5rem 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        section img:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        /* Content Grid Layouts - Imagen a la izquierda, texto a la derecha */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin: 3rem 0;
+        }
+
+        /* Content Grid Reverse - Texto a la izquierda, imagen a la derecha */
+        .content-grid.reverse {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .content-grid-text {
+            padding: 0;
+        }
+
+        .content-grid-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .content-grid-image img {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 350px;
+        }
+
+        /* Image Gallery - Grid de 3 columnas */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .image-gallery img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* Two Column Layout - 2 imágenes lado a lado */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+
+        .two-column img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+        }
+
+        /* Single Image Container - Imagen centrada destacada */
+        .single-image-container {
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .single-image-container img {
+            max-width: 800px;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        /* Video Container */
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 12px;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .video-container.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-caption {
+            text-align: center;
+            font-style: italic;
+            color: var(--accent);
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        /* Conclusion */
+        .conclusion {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 3rem;
+            margin: 3rem 0;
+            border-radius: 8px;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .conclusion h2 {
+            color: var(--white);
+            border-left: none;
+            padding-left: 0;
+            margin-bottom: 2rem;
+        }
+
+        .conclusion p {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Scroll Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--accent);
+            width: 0%;
+            z-index: 1000;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                max-width: 100%;
+                padding: 1.5rem;
+            }
+
+            .image-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .hero-image {
+                height: 300px;
+            }
+
+            .content-grid,
+            .content-grid.reverse,
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .intro, section, .conclusion {
+                padding: 2rem 1.5rem;
+            }
+
+            p {
+                font-size: 1rem;
+            }
+
+            .content-grid-image img {
+                min-height: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            header {
+                padding: 3rem 1rem;
+            }
+
+            .hero-image {
+                height: 200px;
+            }
+
+            .intro, section, .conclusion {
+                padding: 1.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <header>
+        <h1>El Turismo en Cuenca: Entre el Discurso Oficial de Desarrollo y la Realidad de los Actores Locales</h1>
+    </header>
+
+    <img src="./1.png" alt="Cuenca - Vista panorámica de la ciudad" class="hero-image">
+
+    <div class="container">
+        <div class="intro">
+            <p>Cuenca, la "Atenas del Ecuador", es una de las ciudades más emblemáticas del país: rica en historia, patrimonio arquitectónico y cultural. Desde su fundación en 1557 como Santa Ana de los Ríos de Cuenca, la ciudad ha transformado su rol dentro del territorio ecuatoriano. En ese largo proceso, el turismo se ha convertido en uno de los sectores más visibles del desarrollo local, con beneficios económicos indiscutibles, pero también con profundos efectos sociales, urbanos y de calidad de vida que muchas veces quedan fuera de las narrativas oficiales.</p>
+            <p>Esta investigación explora, con datos oficiales y testimonios reales, cómo es la otra cara de Cuenca, más allá de la postal turística: precio de vida, vivienda, seguridad, uso del suelo y la vida cotidiana de los cuencanos.</p>
+        </div>
+
+        <section>
+            <h2>1. De ciudad estratégica a destino turístico global</h2>
+            <p>Cuenca nació como un centro de comercio y administración regional tras su fundación en 1557. Durante siglos fue un foco cultural y artesanal, con una trama urbana que hoy constituye uno de los conjuntos patrimoniales mejor conservados de Ecuador.</p>
+            <p>El punto de inflexión llegó en 1999, cuando la UNESCO declaró el Centro Histórico de Cuenca Patrimonio de la Humanidad, impulsando el turismo cultural y posicionando a la ciudad en el radar internacional de viajeros. Este reconocimiento no solo significó una distinción simbólica, sino una reconfiguración de la ciudad en términos económicos, urbanísticos y sociales.</p>
+            <p>Gracias a esta declaratoria, la ciudad empezó a recibir más visitantes, lo que incentivó la apertura de hoteles, restaurantes, servicios turísticos y rutas culturales que aprovecharon la riqueza del patrimonio colonial y su entorno natural. Sin embargo, este crecimiento trajo consigo preguntas sobre la distribución de beneficios, el acceso a recursos, el costo de vida y quién realmente se ve favorecido por el auge del turismo.</p>
+        </section>
+
+        <section>
+            <h2>2. Turismo y crecimiento económico: cifras oficiales</h2>
+            <p>El turismo en Cuenca representa un piloto económico clave para el cantón y para la región. Según el Informe Local Voluntario 2024 de la Fundación Municipal Turismo para Cuenca, el sector turístico aportó alrededor del 8 % al PIB turístico nacional, con un valor estimado de USD 704 millones, y generó cerca del 10 % del empleo formal en el cantón, con más de 19 232 puestos de trabajo.</p>
+            <p>En feriados largos —como los de diciembre o noviembre— la ciudad alcanza ocupaciones hoteleras superiores al 90 %, con miles de visitantes recorriendo el Centro Histórico, plazas y mercados. En el feriado de noviembre de 2024, por ejemplo, se registraron alrededor de 280 000 visitantes y un movimiento económico estimado de USD 30 millones en la ciudad.</p>
+            <p>Estos números confirman la capacidad del turismo para dinamizar sectores como la hotelería, el comercio y los servicios, especialmente en fechas festivas donde la llegada de turistas nacionales y extranjeros se intensifica. Estadísticas de turismo nacional también muestran que a nivel país el turismo sigue siendo uno de los principales motivos de viaje y movilización, con datos actualizados periódicamente por el Ministerio de Turismo del Ecuador.</p>
+            <p>Sin embargo, la presencia de estos indicadores cuantitativos no permite por sí sola evaluar los efectos sociales y cotidianos del turismo. La experiencia de quienes viven en Cuenca va mucho más allá de cifras durante feriados y debe incluir variables como la calidad de vida de los residentes, el acceso equitativo a beneficios y la sostenibilidad del desarrollo urbano.</p>
+            <p>Steven Bermeo, funcionario de la fundación de turismo de Cuenca en el área de información al turismo, explica brevemente como se encuentra el turismo en la actualidad en la ciudad.</p>
+        </section>
+
+        <div class="video-container">
+            <div class="video-wrapper">
+                <iframe src="https://drive.google.com/file/d/1b_ry2xsU3MRDxNcT4FWIOpAHuvyhWsK5/preview" allow="autoplay"></iframe>
+            </div>
+            <p class="video-caption">Video: Entrevista con Steven Bermeo</p>
+        </div>
+
+        <section>
+            <h2>3. Calidad de vida en Cuenca: aspiración vs realidad</h2>
+            <p>Cuenca ha sido reconocida en diversas mediciones internacionales como una de las ciudades con mejor índice de calidad de vida en Sudamérica. Según datos de la plataforma Numbeo 2025, Cuenca obtuvo el primer lugar entre 18 ciudades sudamericanas en calidad de vida, superando a centros urbanos como Curitiba y Florianópolis.</p>
+            <p>Los indicadores de Numbeo (2026) señalan valores altos en clima y sanidad, así como una percepción general positiva de calidad de vida. Sin embargo, otros indicadores como el poder adquisitivo y el coeficiente de costo de vida muestran tensiones para los residentes: aunque la ciudad ofrece buenos servicios, estos no siempre son accesibles para todos.</p>
+            <p>Por ejemplo, el promedio de poder adquisitivo en Cuenca se muestra bajo frente a los altos costos de vida, lo que indica que muchos hogares enfrentan dificultades para equilibrar ingresos con gastos básicos, aún cuando la ciudad obtiene puntuaciones altas en indicadores generales.</p>
+            
+            <div class="image-gallery">
+                <img src="./2.png" alt="Indicadores de calidad de vida">
+                <img src="./3.png" alt="Datos estadísticos">
+                <img src="./4.png" alt="Comparativa de ciudades">
+            </div>
+        </section>
+
+        <section>
+            <h2>4. Costo de vida: canasta básica, alimentación y consumo</h2>
+            
+            <div class="content-grid">
+                <div class="content-grid-image">
+                    <img src="./5.png" alt="Costos de canasta básica">
+                </div>
+                <div class="content-grid-text">
+                    <p>Una de las tensiones más evidentes de la vida en Cuenca es el alto costo de vida comparado con el salario promedio. Según datos del Instituto Nacional de Estadística y Censos (INEC), la Canasta Familiar Básica (CFB) en ciudades del Ecuador marcó en 2025 cifras superiores a la media nacional, destacando Cuenca como una de las más caras del país. En meses como julio de 2025, el costo de la canasta familiar alcanzó valores cercanos a USD 861,46, superior a otras urbes importantes.</p>
+                    <p>Estos valores incluyen alimentos, vivienda, transporte y servicios que integran las necesidades básicas de un hogar promedio. Aunque los turistas solo consumen temporalmente, sus gastos en alojamiento, comida y recuerdos contribuyen a elevar los precios en muchos sectores económicos.</p>
+                </div>
+            </div>
+
+            <div class="content-grid reverse">
+                <div class="content-grid-text">
+                    <p>Este fenómeno, unido a la alta demanda de servicios, presiona al resto de los residentes a destinar una proporción significativa de sus ingresos solo para cubrir necesidades básicas.</p>
+                    <p>La diferencia entre el salario básico (que en Ecuador ronda los USD 470 mensuales) y el costo de la canasta familiar implica una brecha considerable para las familias, especialmente aquellas de ingresos medios y bajos que no reciben ingresos adicionales consistentes.</p>
+                    <p>Además, el precio de la alimentación fuera del hogar —en restaurantes, cafeterías o puestos gastronómicos— tiende a ser considerablemente mayor que en mercados locales, lo que encarece la experiencia diaria tanto para turistas como para residentes.</p>
+                </div>
+                <div class="content-grid-image">
+                    <img src="./6.png" alt="Análisis de precios">
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>5. Vivienda y arriendos: entre demanda y exclusión</h2>
+            <p>La dinámica del mercado inmobiliario en Cuenca refleja una creciente presión por el arriendo y la compra de viviendas. Según registros oficiales, el valor promedio del arriendo mensual en Cuenca supera los USD 257, un nivel superior al de otras ciudades ecuatorianas, y contribuye al aumento del costo de vida para quienes buscan una casa o departamento.</p>
+            
+            <div class="two-column">
+                <img src="./7.png" alt="Precios de vivienda">
+                <img src="./8.png" alt="Mercado inmobiliario">
+            </div>
+
+            <p>Este incremento de los precios de la vivienda es resultado de varios factores: la alta demanda de alojamiento por parte de visitantes temporales, la preferencia de propietarios por arrendar a turistas mediante plataformas digitales y la llegada de ciudadanos extranjeros que buscan residir en Cuenca por su calidad de vida. Este fenómeno reduce la oferta disponible para residentes permanentes y eleva los costos generales de la vivienda.</p>
+            <p>En muchas áreas céntricas, el arriendo de un departamento pequeño puede costar alrededor de USD 400 o más, lo que representa casi la mitad de un salario básico si se combina con otros gastos habituales. Este desequilibrio hace que para muchos residentes la vivienda permanente sea un gasto significativo que limita su capacidad económica.</p>
+            <p>El mercado inmobiliario también evidencia que los precios por metro cuadrado para comprar propiedades en zonas turísticas o céntricas son elevados, lo que crea barreras para acceder a vivienda propia y refuerza procesos de exclusión urbana.</p>
+        </section>
+
+        <section>
+            <h2>6. El costo real de la experiencia turística en Cuenca</h2>
+            
+            <div class="content-grid">
+                <div class="content-grid-image">
+                    <img src="./9.png" alt="Costos turísticos">
+                </div>
+                <div class="content-grid-text">
+                    <p>La percepción de Cuenca como destino "accesible" contrasta con el análisis detallado del gasto que implica visitarla. Si vivir cotidiano ya exige gastos altos, viajar como turista eleva aún más el presupuesto.</p>
+                    <p>En alojamiento temporal, los precios observados en plataformas digitales oscilan entre USD 35 y USD 80 o más por noche, dependiendo de la ubicación y servicios incluidos. En zonas turísticas del Centro Histórico este valor puede aumentar, reflejando la lógica del mercado turístico que prioriza al visitante como consumidor principal.</p>
+                </div>
+            </div>
+
+            <div class="two-column">
+                <img src="./10.png" alt="Precios de servicios">
+                <img src="./11.png" alt="Gastos de turismo">
+            </div>
+
+            <p>Los precios de alimentos también siguen esta tendencia: un café puede costar cerca de USD 2 o más, y una comida completa puede superar los USD 10 por persona en sectores populares entre turistas. Además, productos artesanales y recuerdos suelen tener valores más altos en tiendas orientadas al turismo que en mercados tradicionales.</p>
+            <p>Este fenómeno no solo impacta la billetera del visitante, sino que genera una percepción de que el consumo local está "premiumizado" —es decir, adaptado a turistas con mayor poder adquisitivo—, dejando en desventaja a residentes que deben pagar precios similares sin los ingresos adicionales que generan los visitantes.</p>
+        </section>
+
+        <section>
+            <h2>7. Zonas turísticas y ausencia residencial</h2>
+            <p>La presencia del turismo ha transformado significativamente el uso del espacio urbano en zonas como el Centro Histórico, mercados tradicionales y ejes comerciales. Estudios académicos y observatorios urbanos han identificado que muchas viviendas que antes eran residencias permanentes han sido reconvertidas en negocios, hospedajes temporales o espacios comerciales orientados al visitante.</p>
+            <p>Esta transición ha reducido la presencia de habitantes permanentes en sectores clave, reemplazando la vida cotidiana por actividades económicas ligadas al turismo. Como resultado, se crean zonas que se activan principalmente durante días y horarios de mayor afluencia turística, pero que carecen de una vida vecinal constante y robusta.</p>
+            <p>La ausencia residencial no solo tiene implicaciones económicas, sino que también afecta la cohesión social, el sentido de comunidad y la continuidad de tradiciones locales que no se articulan únicamente alrededor del turismo.</p>
+            <p>Personal de atención al turista de la fundación del turismo nos explican como el turismo recae sobre muchas realidades.</p>
+        </section>
+
+        <div class="video-container">
+            <div class="video-wrapper">
+                <iframe src="https://drive.google.com/file/d/1SBrF1qkCK4fVEmPHov3dfhfmrLGjjECW/preview" allow="autoplay"></iframe>
+            </div>
+            <p class="video-caption">Video: Personal de atención al turista</p>
+        </div>
+
+        <p style="text-align: center; font-style: italic; margin: 2rem 0; font-size: 1.1rem;">Los ciudadanos dan su punto de vista sobre el impacto del turismo en la ciudad.</p>
+
+        <div class="video-container">
+            <div class="video-wrapper">
+                <iframe src="https://drive.google.com/file/d/14XpsdPTmxCDDxd6I8dc-xCtbrQhxkzMF/preview" allow="autoplay"></iframe>
+            </div>
+            <p class="video-caption">Video: Opiniones de ciudadanos</p>
+        </div>
+
+        <section>
+            <h2>8. Los actores menos favorecidos por el turismo: trabajo precario, informalidad y desigualdad</h2>
+            <p>Aunque el turismo es presentado por las autoridades como un motor de desarrollo económico y generación de empleo en Cuenca, la realidad para muchos de sus actores directos dista de ese relato optimista. Comerciantes populares, artesanos, guías informales, vendedores ambulantes y pequeños trabajadores del sector turístico suelen ubicarse en los márgenes del beneficio económico, enfrentando condiciones laborales inestables, ingresos irregulares y escaso respaldo institucional.</p>
+            <p>En zonas de alta afluencia turística como el Centro Histórico, el Parque Calderón, la Plaza San Francisco o El Vado, es común observar una coexistencia desigual entre grandes establecimientos formales y pequeños actores locales. Mientras hoteles consolidados y restaurantes de mayor capital logran captar al turista con mayor poder adquisitivo, los comerciantes tradicionales denuncian una disminución de ventas, competencia desleal y desplazamiento progresivo de actividades históricas.</p>
+            
+            <div class="single-image-container">
+                <img src="./12.png" alt="Comerciantes informales">
+            </div>
+
+            <p>La informalidad es uno de los principales problemas estructurales del turismo. Según datos del Instituto Nacional de Estadística y Censos (INEC), una parte significativa del empleo turístico en el Ecuador se desarrolla en condiciones informales, sin seguridad social ni contratos estables. En Cuenca, esta situación se evidencia especialmente en actividades como el comercio artesanal, el guiado turístico no acreditado y la venta ambulante, donde los ingresos dependen casi exclusivamente de temporadas altas y feriados.</p>
+            <p>A esta problemática se suma la percepción de abandono institucional. Muchos artesanos y pequeños comerciantes señalan que las políticas de promoción turística priorizan la imagen de ciudad patrimonial, eventos masivos y cifras de visitantes, pero no incluyen programas sostenidos de fortalecimiento económico, capacitación técnica ni acceso a financiamiento para los actores más vulnerables del sector.</p>
+            <p>De este modo, el turismo, lejos de constituirse automáticamente como un mecanismo de inclusión social, termina reproduciendo desigualdades preexistentes cuando no existe una gestión integral. La concentración de beneficios en determinados sectores económicos y zonas específicas evidencia la necesidad de repensar el modelo turístico de Cuenca desde una perspectiva más equitativa y socialmente justa.</p>
+            <p>Fuentes: INEC, Ministerio de Turismo del Ecuador, testimonios de actores locales.</p>
+        </section>
+
+        <section>
+            <h2>9. Airbnb y plataformas digitales: tensiones entre la hotelería tradicional y el nuevo turismo</h2>
+            
+            <div class="content-grid reverse">
+                <div class="content-grid-text">
+                    <p>El crecimiento de plataformas de alojamiento temporal como Airbnb ha transformado profundamente el panorama turístico en Cuenca. Presentadas como alternativas flexibles y accesibles para los visitantes, estas plataformas han generado tensiones con la hotelería tradicional y han abierto un debate sobre regulación, competencia y uso del espacio urbano.</p>
+                    <p>Desde el discurso institucional, el alojamiento colaborativo es concebido como una oportunidad para diversificar la oferta turística y atraer nuevos perfiles de visitantes, como nómadas digitales o turistas de larga estancia.</p>
+                </div>
+                <div class="content-grid-image">
+                    <img src="./13.png" alt="Plataformas digitales de alojamiento">
+                </div>
+            </div>
+
+            <p>Sin embargo, representantes del sector hotelero formal sostienen que estas plataformas operan, en muchos casos, sin cumplir las mismas obligaciones tributarias, laborales y normativas que hoteles y hostales registrados.</p>
+            <p>Esta situación genera una competencia desigual. Pequeños hoteles y hostales familiares reportan disminuciones en su ocupación, especialmente en temporadas medias y bajas, mientras los alojamientos informales se multiplican en zonas patrimoniales. De acuerdo con análisis del Ministerio de Turismo y reportes municipales, la falta de un registro actualizado y de mecanismos efectivos de control dificulta medir el impacto real de estas plataformas en la economía local.</p>
+            <p>Además, el auge de Airbnb ha tenido efectos directos en el mercado inmobiliario y en la vida barrial. Estudios urbanos y reportes del Municipio de Cuenca advierten que el uso de viviendas para alquiler turístico de corta estancia contribuye al incremento de precios de arriendo, al desplazamiento de residentes permanentes y a la transformación del tejido social en sectores históricos de la ciudad.</p>
+            <p>El debate, por tanto, no se limita a una confrontación entre hotelería tradicional y plataformas digitales, sino a la necesidad de una regulación equilibrada que garantice condiciones justas de competencia, proteja el patrimonio urbano y asegure un desarrollo turístico sostenible e inclusivo.</p>
+            <p>Fuentes: Ministerio de Turismo del Ecuador, Municipio de Cuenca, estudios urbanos.</p>
+        </section>
+
+        <section>
+            <h2>🎓 10. Las Ciencias de la Hospitalidad y los estudiantes: formación, expectativas y realidad laboral</h2>
+            <p>Cuenca es una de las ciudades del país con mayor oferta académica en carreras vinculadas al turismo y las Ciencias de la Hospitalidad. Universidades e institutos forman cada año a cientos de estudiantes en hotelería, gastronomía, gestión turística y servicios, bajo la promesa de un sector en crecimiento y con amplias oportunidades laborales.</p>
+            
+            <div class="content-grid">
+                <div class="content-grid-image">
+                    <img src="./14.png" alt="Estudiantes de hospitalidad">
+                </div>
+                <div class="content-grid-text">
+                    <p>Desde el discurso institucional y académico, estos estudiantes son presentados como el futuro del turismo local: profesionales capacitados para elevar la calidad del servicio, fortalecer la competitividad del destino y responder a estándares internacionales. No obstante, la inserción laboral de muchos graduados revela una brecha significativa entre la formación recibida y las condiciones reales del mercado de trabajo.</p>
+                    <p>Estudiantes y egresados señalan dificultades para acceder a empleos estables, salarios acordes a su nivel de formación y posibilidades reales de crecimiento profesional.</p>
+                </div>
+            </div>
+
+            <p>La alta rotación laboral, los contratos temporales, las prácticas no remuneradas prolongadas y la informalidad siguen siendo comunes, incluso dentro de establecimientos turísticos formalmente constituidos.</p>
+            <p>Asimismo, se evidencia una desconexión entre la planificación turística institucional y el aprovechamiento del capital humano local. A pesar de contar con profesionales jóvenes y capacitados, los espacios de decisión estratégica suelen concentrarse en estructuras políticas o empresariales, relegando a los especialistas en hospitalidad a roles operativos con escaso reconocimiento.</p>
+            <p>Esta situación plantea un desafío estructural: si el turismo es verdaderamente una apuesta de desarrollo para Cuenca, debe integrar de manera efectiva a los estudiantes y profesionales del sector, garantizando condiciones laborales dignas, espacios de innovación y participación activa en la construcción del modelo turístico local.</p>
+            <p>Fuentes: Universidades locales, Ministerio de Trabajo, testimonios de estudiantes y egresados.</p>
+            <p>Una comerciante también nos da su punto de vista sobre la realidad el turismo en su ambiente de trabajo.</p>
+        </section>
+
+        <div class="video-container">
+            <div class="video-wrapper">
+                <iframe src="https://drive.google.com/file/d/14AoJXAeXmt7910KgEu4xR0G3hg6HfWZa/preview" allow="autoplay"></iframe>
+            </div>
+            <p class="video-caption">Video: Testimonio de comerciante</p>
+        </div>
+
+        <section>
+            <h2>11. Seguridad e inseguridad en Cuenca: realidad, percepción y datos</h2>
+            
+            <div class="content-grid reverse">
+                <div class="content-grid-text">
+                    <p>Uno de los pilares de la narrativa oficial y ciudadana sobre Cuenca ha sido su relativa seguridad. Según el ranking de la plataforma Numbeo 2025, Cuenca se destacó como una de las ciudades con mejor índice de seguridad en Sudamérica, con una puntuación de criminalidad relativamente baja frente a otros centros urbanos regionales.</p>
+                    <p>A pesar de esta percepción positiva, datos oficiales y análisis cualitativos señalan que la seguridad no es uniforme en todos los sectores.</p>
+                </div>
+                <div class="content-grid-image">
+                    <img src="./15.png" alt="Datos de seguridad">
+                </div>
+            </div>
+
+            <p>El Informe de Calidad de Vida de Cuenca Cómo Vamos muestra que, si bien los homicidios intencionales y los delitos violentos graves son comparativamente bajos, otros delitos comunes como robos y hurtos están presentes en zonas de alta concurrencia.</p>
+            <p>En 2024, registros oficiales de la Fiscalía General del Estado indican que hubo más de 1 300 noticias de robo en Cuenca, representando una parte de los delitos reportados a nivel nacional.</p>
+            <p>Además, análisis de homicidios y tendencias delictivas señalan que Azuay, el cantón donde se ubica Cuenca, mantiene tasas bajas de homicidios comparadas con otras regiones, pero existen variaciones en los delitos menores y comunes que afectan la percepción ciudadana de seguridad.</p>
+        </section>
+
+        <section>
+            <h2>12. Guardia Ciudadana y control urbano</h2>
+            <p>La gestión del orden público en Cuenca no recae únicamente en la Policía Nacional, sino también en la Guardia Ciudadana del GAD Municipal, una institución prevista por ordenanza municipal que realiza funciones de control, regulación y apoyo en el uso del espacio público.</p>
+            <p>Los informes institucionales revelan que durante la administración 2023–2027 la Guardia Ciudadana ha ejecutado cientos de operativos, intervenciones y patrullajes en varios sectores de la ciudad, incluyendo zonas turísticas, mercados y parroquias rurales. Estas acciones abarcan desde el retiro de ocupaciones irregulares hasta intervenciones ante consumo de sustancias en espacios públicos y control de comercio informal.</p>
+            <p>Este tipo de acciones refleja una constante articulación entre control urbano y seguridad ciudadana, aunque también abre debates sobre el equilibrio entre convivencia, derechos ciudadanos y el uso del espacio público.</p>
+            
+            <div class="single-image-container">
+                <img src="./16.png" alt="Guardia ciudadana">
+            </div>
+        </section>
+
+        <div class="conclusion">
+            <h2>¿Cuál es la realidad?</h2>
+            <p>Cuenca pasa por un momento de transformación profunda. El turismo se erige como un motor económico visible y poderoso, con cifras oficiales que ratifican su impacto en empleo, inversión y movimiento económico.</p>
+            <p>Sin embargo, detrás de esa postal de ciudad "premium" se articulan tensiones reales: el alto costo de vida, la presión sobre viviendas, la ausencia residencial en zonas turísticas, la percepción de seguridad y la organización urbana. Estos factores no solo afectan a los residentes —sus ingresos, sus posibilidades de arriendo, su vida cotidiana— sino que también condicionan la experiencia turística, generando una ciudad que puede ser ideal para visitar, pero compleja para habitar.</p>
+            <p>Este contraste entre discurso promocional y realidad social exige una mirada crítica, una planificación urbana más inclusiva y políticas públicas que incorporen las voces de todos los actores: turistas, habitantes, comerciantes, trabajadores y autoridades.</p>
+            <p>Porque una ciudad que recibe con los brazos abiertos a sus visitantes debe garantizar, también, que sus residentes puedan vivir con dignidad, seguridad y prosperidad.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 - El Turismo en Cuenca - Investigación Académica</p>
+    </footer>
+
+    <script>
+        // Scroll Progress Bar
+        window.addEventListener('scroll', function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Intersection Observer for Sections
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Observe video containers
+        document.querySelectorAll('.video-container').forEach(container => {
+            observer.observe(container);
+        });
+
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
